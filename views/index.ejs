@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        
+        <!-- Header -->
+        <div class="bg-white rounded-t-xl shadow-sm border-b border-gray-200 p-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900">Quản lý Sản phẩm</h1>
+                <p class="text-sm text-gray-500 mt-1">Hệ thống quản lý thông tin và tồn kho</p>
+            </div>
+            <a href="/add" class="bg-blue-600 hover:bg-blue-700 text-white transition duration-200 ease-in-out px-5 py-2.5 rounded-lg flex items-center font-medium shadow-sm">
+                <i class="fas fa-plus mr-2 text-sm"></i>Thêm sản phẩm
+            </a>
+        </div>
+
+        <!-- Main Content Wrapper -->
+        <div class="bg-white rounded-b-xl shadow-sm border border-t-0 border-gray-200 p-6">
+            
+            <%- include('partials/flash') %>
+
+            <!-- Search Bar -->
+            <form action="/" method="GET" class="mb-6">
+                <div class="relative max-w-lg">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fas fa-search text-gray-400"></i>
+                    </div>
+                    <input type="text" name="keyword" value="<%= typeof keyword !== 'undefined' ? keyword : '' %>" 
+                        placeholder="Tìm kiếm tên sản phẩm..." 
+                        class="block w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition-colors shadow-sm text-sm outline-none">
+                    <button type="submit" class="absolute inset-y-0 right-0 px-4 text-sm font-medium text-white bg-gray-800 hover:bg-gray-900 rounded-r-lg transition-colors">
+                        Tìm kiếm
+                    </button>
+                </div>
+            </form>
+
+            <!-- Table -->
+            <div class="overflow-x-auto rounded-lg border border-gray-200">
+                <table class="w-full text-left text-sm whitespace-nowrap">
+                    <thead class="bg-gray-50 text-gray-600 font-medium uppercase tracking-wider text-xs">
+                        <tr>
+                            <th scope="col" class="px-6 py-4 border-b border-gray-200 w-24">Hình ảnh</th>
+                            <th scope="col" class="px-6 py-4 border-b border-gray-200">ID</th>
+                            <th scope="col" class="px-6 py-4 border-b border-gray-200">Tên sản phẩm</th>
+                            <th scope="col" class="px-6 py-4 border-b border-gray-200">Giá</th>
+                            <th scope="col" class="px-6 py-4 border-b border-gray-200">Tồn kho</th>
+                            <th scope="col" class="px-6 py-4 border-b border-gray-200 text-right">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200 bg-white">
+                        <% if(items && items.length > 0) { %>
+                            <% items.forEach(item => { %>
+                                <tr class="hover:bg-blue-50/50 transition duration-150 ease-in-out group relative z-0 hover:z-10">
+                                    <td class="px-6 py-4">
+                                        <% if(item.url_image) { %>
+                                            <div class="h-16 w-16 bg-white border border-gray-200 rounded p-1 shadow-sm flex items-center justify-center transform origin-left transition-transform hover:scale-150 relative z-20">
+                                                <img src="<%= item.url_image %>" alt="<%= item.name %>" class="h-full w-full object-contain">
+                                            </div>
+                                        <% } else { %> 
+                                            <div class="h-16 w-16 bg-gray-100 border border-gray-200 border-dashed rounded flex flex-col items-center justify-center text-gray-400">
+                                                <i class="fas fa-image text-lg mb-1"></i>
+                                            </div>
+                                        <% } %>
+                                    </td>
+                                    <td class="px-6 py-4 text-gray-500 font-mono text-xs">
+                                        #<%= item.id %>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <p class="font-semibold text-gray-900 text-base"><%= item.name %></p>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="font-medium text-gray-900">$<%= item.price ? item.price.toLocaleString() : 0 %></span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <% if(item.unit_in_stock > 10) { %>
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 border border-green-200">
+                                                <%= item.unit_in_stock %>
+                                            </span>
+                                        <% } else if (item.unit_in_stock > 0) { %>
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 border border-yellow-200">
+                                                <%= item.unit_in_stock %>
+                                            </span>
+                                        <% } else { %>
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 border border-red-200">
+                                                Hết hàng
+                                            </span>
+                                        <% } %>
+                                    </td>
+                                    <td class="px-6 py-4 text-right">
+                                        <div class="flex justify-end space-x-3 text-gray-400">
+                                            <a href="/detail/<%= item.id %>" class="hover:text-blue-600 transition-colors" title="Xem">
+                                                <i class="fas fa-eye text-lg"></i>
+                                            </a>
+                                            <a href="/edit/<%= item.id %>" class="hover:text-amber-500 transition-colors" title="Sửa">
+                                                <i class="fas fa-edit text-lg"></i>
+                                            </a>
+                                            <form action="/delete/<%= item.id %>" method="POST" class="inline m-0" onsubmit="return confirm('Bạn có chắc chắn xoá sản phẩm này?');">
+                                                <input type="hidden" name="url_image" value="<%= item.url_image %>">
+                                                <button type="submit" class="hover:text-red-600 transition-colors" title="Xóa">
+                                                    <i class="fas fa-trash-alt text-lg"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="6" class="px-6 py-12 text-center text-gray-500">
+                                    <i class="fas fa-box-open text-4xl text-gray-300 mb-3 block"></i>
+                                    <p class="text-lg font-medium text-gray-900">Danh sách trống</p>
+                                    <p class="mt-1">Không có sản phẩm nào để hiển thị.</p>
+                                </td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Footer area -->
+            <div class="mt-6 flex flex-col sm:flex-row items-center justify-between text-sm text-gray-500">
+                <p>Tổng cộng: <span class="font-semibold text-gray-900"><%= items ? items.length : 0 %></span> mặt hàng</p>
+            </div>
+            
+        </div>
+    </div>
+</body>
+</html>

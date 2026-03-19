@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi Tiết Sản Phẩm</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+    <div class="w-full max-w-2xl bg-white p-8 rounded-lg shadow-md">
+        <div class="flex items-center space-x-4 mb-6 border-b pb-4">
+            <a href="/" class="text-gray-500 hover:text-blue-600 transition">
+                <i class="fas fa-arrow-left text-xl"></i>
+            </a>
+            <h2 class="text-3xl font-bold text-gray-800">Chi Tiết Sản Phẩm</h2>
+        </div>
+        
+        <div class="flex flex-col md:flex-row gap-8 mt-6">
+            <div class="w-full md:w-1/2 flex justify-center items-center bg-gray-50 rounded-lg p-4 border border-gray-200">
+                <% if(item.url_image) { %>
+                    <img src="<%= item.url_image %>" alt="<%= item.name %>" class="max-h-64 object-contain rounded shadow-sm">
+                <% } else { %>
+                    <div class="text-gray-400 italic flex flex-col items-center">
+                        <i class="fas fa-image text-4xl mb-2"></i>
+                        <span>Chưa có hình ảnh</span>
+                    </div>
+                <% } %>
+            </div>
+            
+            <div class="w-full md:w-1/2 space-y-5">
+                <div>
+                    <span class="text-sm font-medium text-gray-500 uppercase tracking-wide">ID Sản Phẩm</span>
+                    <p class="text-gray-800 font-mono text-sm mt-1 bg-gray-100 p-2 rounded"><%= item.id %></p>
+                </div>
+                
+                <div>
+                    <span class="text-sm font-medium text-gray-500 uppercase tracking-wide">Tên Sản Phẩm</span>
+                    <p class="text-2xl font-bold text-gray-900 mt-1"><%= item.name %></p>
+                </div>
+                
+                <div class="flex justify-between items-center bg-green-50 p-3 rounded-lg border border-green-100">
+                    <span class="font-medium text-green-800">Mức Giá</span>
+                    <span class="text-2xl font-bold text-green-600">$<%= item.price %></span>
+                </div>
+                
+                <div class="flex justify-between items-center p-3 rounded-lg border border-gray-200">
+                    <span class="font-medium text-gray-600">Số lượng Tồn kho</span>
+                    <span class="text-lg font-bold <%= item.unit_in_stock > 0 ? 'text-blue-600' : 'text-red-500' %>">
+                        <%= item.unit_in_stock %> cái
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-end space-x-3 pt-6 border-t mt-8">
+            <a href="/" class="px-6 py-2 border border-gray-300 rounded text-gray-700 hover:bg-gray-50 font-medium">
+                <i class="fas fa-home mr-2"></i>Về Trang Chủ
+            </a>
+            <a href="/edit/<%= item.id %>" class="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-2 rounded font-medium shadow">
+                <i class="fas fa-edit mr-2"></i>Sửa Thông Tin
+            </a>
+        </div>
+    </div>
+</body>
+</html>
